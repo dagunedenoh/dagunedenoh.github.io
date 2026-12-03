@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dagun Oh</title>
+  <meta name="description" content="Dagun Oh — PhD student in Biostatistics at the University of Minnesota. Causal mediation analysis, data integration, functional data analysis.">
+  <meta property="og:title" content="Dagun Oh">
+  <meta property="og:description" content="PhD student in Biostatistics, University of Minnesota, Twin Cities">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1f2328;
+      --muted: #5b6470;
+      --line: #e6e8eb;
+      --accent: #7a0019;      /* UMN maroon */
+      --accent-soft: #f7eef0;
+      --chip: #f3f4f6;
+      --maxw: 780px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #15171a;
+        --text: #e7e9ec;
+        --muted: #9aa3ad;
+        --line: #2a2e33;
+        --accent: #e07a8c;
+        --accent-soft: #2a1d21;
+        --chip: #23272c;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16.5px;
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .skip { position: absolute; left: -999px; }
+    .skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: .4rem .7rem; z-index: 10; }
+
+    /* ---------- Top navigation ---------- */
+    header.nav {
+      position: sticky; top: 0; z-index: 5;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      max-width: var(--maxw); margin: 0 auto; padding: .8rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { font-weight: 650; color: var(--text); letter-spacing: .2px; }
+    .brand:hover { text-decoration: none; }
+    nav ul { list-style: none; display: flex; gap: 1.4rem; margin: 0; padding: 0; }
+    nav a { color: var(--muted); font-size: .95rem; }
+    nav a:hover { color: var(--accent); text-decoration: none; }
+    #menu-toggle, .menu-btn { display: none; }
+
+    @media (max-width: 640px) {
+      .menu-btn {
+        display: block; cursor: pointer; font-size: .95rem; color: var(--muted);
+        border: 1px solid var(--line); border-radius: 6px; padding: .2rem .6rem;
+      }
+      nav ul {
+        display: none; position: absolute; right: 1rem; top: 3.2rem;
+        flex-direction: column; gap: .6rem;
+        background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+        padding: .8rem 1.1rem; box-shadow: 0 6px 20px rgba(0,0,0,.08);
+      }
+      #menu-toggle:checked ~ ul { display: flex; }
+    }
+
+    /* ---------- Layout ---------- */
+    main { max-width: var(--maxw); margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+    section { padding-top: 2.2rem; }
+    h2 {
+      font-size: 1.15rem; text-transform: uppercase; letter-spacing: .08em;
+      color: var(--accent); margin: 0 0 1rem; padding-bottom: .4rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* ---------- Intro ---------- */
+    .intro { display: flex; gap: 2rem; align-items: flex-start; }
+    .photo {
+      width: 168px; height: 168px; flex: 0 0 168px; border-radius: 50%;
+      object-fit: cover; background: var(--accent-soft);
+      border: 1px solid var(--line);
+    }
+    .photo-fallback {
+      display: none; align-items: center; justify-content: center;
+      font-size: 2.6rem; font-weight: 600; color: var(--accent);
+    }
+    .intro h1 { margin: .2rem 0 .1rem; font-size: 2rem; letter-spacing: -.01em; }
+    .role { color: var(--muted); margin: 0 0 1rem; line-height: 1.5; }
+    .links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+    .links a {
+      font-size: .88rem; padding: .28rem .75rem; border-radius: 999px;
+      border: 1px solid var(--line); color: var(--text);
+    }
+    .links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    @media (max-width: 640px) {
+      .intro { flex-direction: column; align-items: center; text-align: center; gap: 1.2rem; }
+      .links { justify-content: center; }
+    }
+
+    /* ---------- Research ---------- */
+    .chips { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: .6rem 0 0; list-style: none; }
+    .chips li { background: var(--chip); border-radius: 6px; padding: .25rem .7rem; font-size: .92rem; }
+
+    /* ---------- Publications ---------- */
+    ol.pubs { padding-left: 1.3rem; margin: 0; }
+    ol.pubs li { margin-bottom: 1.2rem; padding-left: .3rem; }
+    .pub-title { font-weight: 600; }
+    .pub-authors { color: var(--muted); font-size: .95rem; }
+    .pub-authors .me { color: var(--text); font-weight: 600; }
+    .pub-venue { font-size: .95rem; }
+    .pub-venue em { color: var(--text); }
+    .tag {
+      display: inline-block; font-size: .78rem; padding: .05rem .5rem; margin-left: .3rem;
+      border-radius: 4px; background: var(--accent-soft); color: var(--accent);
+    }
+    .pub-links a { font-size: .85rem; margin-right: .7rem; }
+
+    /* ---------- Lists ---------- */
+    .rows { list-style: none; padding: 0; margin: 0; }
+    .rows li {
+      display: grid; grid-template-columns: 1fr auto; gap: 1rem;
+      padding: .55rem 0; border-bottom: 1px dashed var(--line);
+    }
+    .rows li:last-child { border-bottom: none; }
+    .rows .when { color: var(--muted); font-size: .92rem; white-space: nowrap; }
+    .rows .sub { display: block; color: var(--muted); font-size: .92rem; }
+
+    footer {
+      max-width: var(--maxw); margin: 0 auto; padding: 1.5rem 1.25rem 2.5rem;
+      border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem;
+    }
+    .verse { font-style: italic; }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top">Dagun Oh</a>
+      <nav aria-label="Main">
+        <input type="checkbox" id="menu-toggle" aria-label="Toggle menu">
+        <label for="menu-toggle" class="menu-btn">Menu</label>
+        <ul>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="#honors">Honors</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="https://drive.google.com/file/d/1Tr0OGDK4-g_vSAHU1iv0f7NidR_l4eHH/view?usp=sharing" target="_blank" rel="noopener">CV</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= Intro ================= -->
+    <div class="intro">
+      <img class="photo" src="images/profile.jpg" alt="Photo of Dagun Oh"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="photo photo-fallback" aria-hidden="true">DO</div>
+
+      <div>
+        <h1>Dagun Oh</h1>
+        <p class="role">
+          PhD Student<br>
+          Division of Biostatistics and Health Data Science<br>
+          University of Minnesota, Twin Cities
+        </p>
+        <p>
+          I am a PhD student in Biostatistics at the University of Minnesota.
+          My research spans causal mediation analysis, data integration,
+          functional data analysis, and high-dimensional data analysis, with applications across many fields,
+          including biomedical data. Outside of research, I enjoy tennis,
+          movies, and band music.
+        </p>
+        <div class="links">
+          <a href="mailto:dagun.eden.oh@gmail.com">Email</a>
+          <a href="https://drive.google.com/file/d/1Tr0OGDK4-g_vSAHU1iv0f7NidR_l4eHH/view?usp=sharing" target="_blank" rel="noopener">CV</a>
+          <a href="https://scholar.google.com/citations?user=1BthXDYAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+          <!-- <a href="https://github.com/USERNAME" target="_blank" rel="noopener">GitHub</a> -->
+          <!-- <a href="https://www.linkedin.com/in/USERNAME" target="_blank" rel="noopener">LinkedIn</a> -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= Research ================= -->
+    <section id="research">
+      <h2>Research</h2>
+      <p>
+        I develop statistical methods for understanding causal mechanisms and
+        integrating information from complex data, such as high-dimensional
+        measurements and functional data, with applications to biomedical research.
+      </p>
+      <ul class="chips">
+        <li>Causal mediation analysis</li>
+        <li>Data integration</li>
+        <li>Functional data analysis</li>
+        <li>High-dimensional data analysis</li>
+        <li>Biomedical applications</li>
+      </ul>
+    </section>
+
+    <!-- ================= Publications ================= -->
+    <section id="publications">
+      <h2>Publications</h2>
+      <ol class="pubs" reversed>
+        <li>
+          <div class="pub-title">Optimal weighting scheme for multivariate functional data-based biomarkers based on AUC</div>
+          <div class="pub-authors">J. Jang, <span class="me">D. Oh</span></div>
+          <div class="pub-venue">In press <span class="tag">2026</span></div>
+        </li>
+        <li>
+          <div class="pub-title">Bayesian Function-on-Function Regression for Spatial Functional Data</div>
+          <div class="pub-authors">H. Lee, <span class="me">D. Oh</span>, S. Choi, J. Park</div>
+          <div class="pub-venue"><em>Bayesian Analysis</em> <span class="tag">2025</span></div>
+          <div class="pub-links"><a href="https://arxiv.org/abs/2401.08175" target="_blank" rel="noopener">[arXiv]</a></div>
+        </li>
+        <li>
+          <div class="pub-title">Improved Mean Field Estimates of GEMS AOD L3 Product: Using Spatio-temporal Variability</div>
+          <div class="pub-authors">S. Kim, Y. Cho, H. Ki, S. Park, <span class="me">D. Oh</span>, S. Lee, Y. Cho, J. Kim, W. Lee, J. Park, I.H. Jin, S. Kang</div>
+          <div class="pub-venue"><em>Atmospheric Measurement Techniques</em>, 17(17), 5221–5241 <span class="tag">2024</span></div>
+          <div class="pub-links"><a href="https://amt.copernicus.org/articles/17/5221/2024/" target="_blank" rel="noopener">[Paper]</a></div>
+        </li>
+        <li>
+          <div class="pub-title">Personalized Exercise Recommender Systems for Rehabilitation Using Graph Neural Networks</div>
+          <div class="pub-authors">S. Kim, J. Oh, <span class="me">D. Oh</span>, C. Seo, W. Shin</div>
+          <div class="pub-venue"><em>The Journal of Korean Institute of Communications and Information Sciences</em>, 47(4), 644–655 (in Korean) <span class="tag">2022</span></div>
+          <div class="pub-links"><a href="https://doi.org/10.7840/kics.2022.47.4.644" target="_blank" rel="noopener">[Paper]</a></div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ================= Honors ================= -->
+    <section id="honors">
+      <h2>Honors &amp; Awards</h2>
+      <ul class="rows">
+        <li>
+          <span>Jacob Berman Student Achievement Award in Biostatistics
+            <span class="sub">Division of Biostatistics and Health Data Science, University of Minnesota</span></span>
+          <span class="when">Aug 2025</span>
+        </li>
+        <li>
+          <span>4th Place, Graduate Student Paper Presentation Award
+            <span class="sub">Korean Statistical Society Summer Symposium</span></span>
+          <span class="when">Jul 2025</span>
+        </li>
+        <li>
+          <span>Third Place Award, Outstanding Student Session</span>
+          <span class="when">Jan 2025</span>
+        </li>
+        <li>
+          <span>Excellent Prize
+            <span class="sub">2023 Yonsei Big Data Analysis Competition</span></span>
+          <span class="when">Sep 2023</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ================= Education ================= -->
+    <section id="education">
+      <h2>Education</h2>
+      <ul class="rows">
+        <li>
+          <span>Ph.D. in Biostatistics
+            <span class="sub">University of Minnesota, Twin Cities</span></span>
+          <span class="when">2025 – present</span>
+        </li>
+        <li>
+          <span>M.A. in Statistics
+            <span class="sub">Department of Statistics and Data Science, Yonsei University</span></span>
+          <span class="when">2025</span>
+        </li>
+        <li>
+          <span>B.S. in Applied Statistics
+            <span class="sub">Yonsei University</span></span>
+          <span class="when">2023</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Dagun Oh · Last updated Dec 2026</span>
+    <span class="verse">“Love the Lord your God with all your heart and with all your soul and with all your mind.” (Matthew 22:37)</span>
+  </footer>
+</body>
+</html>
